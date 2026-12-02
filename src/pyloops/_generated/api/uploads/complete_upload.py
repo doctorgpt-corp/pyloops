@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -27,7 +27,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Any | CompleteUploadResponse | UploadFailureResponse | UploadLimitExceededFailureResponse | None:
     if response.status_code == 200:
         response_200 = CompleteUploadResponse.from_dict(response.json())
@@ -64,7 +64,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Any | CompleteUploadResponse | UploadFailureResponse | UploadLimitExceededFailureResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -82,14 +82,16 @@ def sync_detailed(
     """Complete an upload
 
      Finalize an image upload after the file has been uploaded to the pre-signed URL. Returns the public
-    URL of the uploaded image asset.
+    URL of the uploaded image asset. Each team can complete **50 uploads** in a rolling 24-hour window.
+    This quota is shared across the API, CLI, and the Loops editor. Going over the quota returns a `429`
+    status code.
 
     Args:
         email_asset_id (str):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | CompleteUploadResponse | UploadFailureResponse | UploadLimitExceededFailureResponse]
@@ -114,14 +116,16 @@ def sync(
     """Complete an upload
 
      Finalize an image upload after the file has been uploaded to the pre-signed URL. Returns the public
-    URL of the uploaded image asset.
+    URL of the uploaded image asset. Each team can complete **50 uploads** in a rolling 24-hour window.
+    This quota is shared across the API, CLI, and the Loops editor. Going over the quota returns a `429`
+    status code.
 
     Args:
         email_asset_id (str):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | CompleteUploadResponse | UploadFailureResponse | UploadLimitExceededFailureResponse
@@ -141,14 +145,16 @@ async def asyncio_detailed(
     """Complete an upload
 
      Finalize an image upload after the file has been uploaded to the pre-signed URL. Returns the public
-    URL of the uploaded image asset.
+    URL of the uploaded image asset. Each team can complete **50 uploads** in a rolling 24-hour window.
+    This quota is shared across the API, CLI, and the Loops editor. Going over the quota returns a `429`
+    status code.
 
     Args:
         email_asset_id (str):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | CompleteUploadResponse | UploadFailureResponse | UploadLimitExceededFailureResponse]
@@ -171,14 +177,16 @@ async def asyncio(
     """Complete an upload
 
      Finalize an image upload after the file has been uploaded to the pre-signed URL. Returns the public
-    URL of the uploaded image asset.
+    URL of the uploaded image asset. Each team can complete **50 uploads** in a rolling 24-hour window.
+    This quota is shared across the API, CLI, and the Loops editor. Going over the quota returns a `429`
+    status code.
 
     Args:
         email_asset_id (str):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | CompleteUploadResponse | UploadFailureResponse | UploadLimitExceededFailureResponse
