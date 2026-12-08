@@ -17,17 +17,19 @@ T = TypeVar("T", bound="WorkflowContactPropertyTriggerPayload")
 
 @_attrs_define
 class WorkflowContactPropertyTriggerPayload:
-    """Updates a contact-property trigger, or changes an existing trigger node to a contact-property trigger.
+    """Updates a contact-property trigger, or changes an existing trigger node to a contact-property trigger. Omit
+    `contactPropertyQuery` when changing the node type to create a blank draft. When you supply a query, include an
+    existing contact property key and valid `is` and `was` comparisons.
 
-    Attributes:
-        type_name (WorkflowContactPropertyTriggerPayloadTypeName | Unset):
-        contact_property_query (WorkflowContactPropertyQuery | Unset): Define the contact property change that triggers
-            the workflow. In update requests, `key` must resolve to an existing contact property that is available for
-            Contact Updated triggers. Hidden or unsupported fields, such as `createdAt`, `notes`, and computed contact
-            properties, are rejected.
-        re_eligible (bool | Unset): If `true`, the contacts will be able to enter this workflow every time the trigger
-            is matched. If `false`, contacts will only ever enter this workflow once. Matches the "Trigger frequency" option
-            in the UI.
+        Attributes:
+            type_name (WorkflowContactPropertyTriggerPayloadTypeName | Unset):
+            contact_property_query (WorkflowContactPropertyQuery | Unset): Define the contact property change that triggers
+                the workflow. In update requests, `key` must resolve to an existing contact property that is available for
+                Contact Updated triggers. Hidden or unsupported fields, such as `createdAt`, `notes`, and computed contact
+                properties, are rejected.
+            re_eligible (bool | Unset): If `true`, the contacts will be able to enter this workflow every time the trigger
+                is matched. If `false`, contacts will only ever enter this workflow once. Matches the "Trigger frequency" option
+                in the UI.
     """
 
     type_name: WorkflowContactPropertyTriggerPayloadTypeName | Unset = UNSET

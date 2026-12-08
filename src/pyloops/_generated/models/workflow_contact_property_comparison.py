@@ -22,7 +22,15 @@ class WorkflowContactPropertyComparison:
     `not_empty`, `after`, `before`, and `between`.
 
         Attributes:
-            value (bool | float | str):
+            value (bool | float | str): When submitting trigger settings, the API checks both comparisons. String
+                comparisons accept text, including an empty string. Numeric comparisons require a number or decimal text such as
+                "2". Whole numbers must be within JavaScript’s safe integer range. Date comparisons accept a date (`YYYY-MM-DD`)
+                or an ISO timestamp with a time zone. For `after` or `before`, you can send `2026-10-28`. The API returns the
+                saved value as a string containing `{"date":"2026-10-28T00:00:00.000Z"}`. For `between`, send a JSON string such
+                as `{"date":"2026-10-28","endDate":"2026-10-30"}`. The API returns a string with both dates in UTC, such as
+                `{"date":"2026-10-28T00:00:00.000Z","endDate":"2026-10-30T00:00:00.000Z"}`. You can send the returned string
+                back when updating the trigger. Operators such as `any`, `empty`, `true`, and `false` save an empty string for
+                this field. Settings returned by the API may contain earlier formats.
             operator (WorkflowContactPropertyComparisonOperator): The comparison operator. It must be valid for the selected
                 contact property's type and for the `is` or `was` side of the comparison. Number and boolean properties allow
                 `empty` on `was`, but not on `is`.
