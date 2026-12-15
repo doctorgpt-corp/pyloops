@@ -21,7 +21,7 @@ class CreateThemeBody:
     Attributes:
         name (str): The theme name.
         styles (ThemeStyles | Unset): Flat map of style attributes, matching the attribute names accepted by the LMX
-            `<Style />` tag.
+            [`<Style />`](https://loops.so/docs/creating-emails/lmx#document-styles) tag.
     """
 
     name: str
