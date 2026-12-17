@@ -13,20 +13,25 @@ T = TypeVar("T", bound="TransactionalSuccessResponse")
 class TransactionalSuccessResponse:
     """
     Attributes:
-        success (bool):
+        success (bool): Whether the email was successfully queued.
+        email_id (str): ID of the queued email.
     """
 
     success: bool
+    email_id: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         success = self.success
+
+        email_id = self.email_id
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
                 "success": success,
+                "emailId": email_id,
             }
         )
 
@@ -37,8 +42,11 @@ class TransactionalSuccessResponse:
         d = dict(src_dict)
         success = d.pop("success")
 
+        email_id = d.pop("emailId")
+
         transactional_success_response = cls(
             success=success,
+            email_id=email_id,
         )
 
         transactional_success_response.additional_properties = d
