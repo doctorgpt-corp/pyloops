@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any, cast
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -39,7 +39,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> (
     Any
     | IdempotencyKeyFailureResponse
@@ -131,7 +131,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[
     Any
     | IdempotencyKeyFailureResponse
@@ -169,8 +169,11 @@ def sync_detailed(
 ]:
     """Send a transactional email
 
-     Send a transactional email to a contact.<br>Please [email us](mailto:help@loops.so) to enable
+     Send a transactional email to a contact. Please [email us](mailto:help@loops.so) to enable
     attachments on your account before using them with the API.
+
+    A successful response returns the queued email's `emailId`. This ID can be used to match `email.id`
+    in webhook payloads. Success means the email was queued, not delivered.
 
     To set dynamic Subject, From, Reply to, CC, BCC email header fields, add data variables to those
     fields in the editor, then include data for each variable in the API request. Read our transactional
@@ -182,7 +185,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | IdempotencyKeyFailureResponse | TransactionalFailure2Response | TransactionalFailure3Response | TransactionalFailure4Response | TransactionalFailure5Response | TransactionalSendFailureResponse | TransactionalFailure3Response | TransactionalSuccessResponse]
@@ -219,8 +222,11 @@ def sync(
 ):
     """Send a transactional email
 
-     Send a transactional email to a contact.<br>Please [email us](mailto:help@loops.so) to enable
+     Send a transactional email to a contact. Please [email us](mailto:help@loops.so) to enable
     attachments on your account before using them with the API.
+
+    A successful response returns the queued email's `emailId`. This ID can be used to match `email.id`
+    in webhook payloads. Success means the email was queued, not delivered.
 
     To set dynamic Subject, From, Reply to, CC, BCC email header fields, add data variables to those
     fields in the editor, then include data for each variable in the API request. Read our transactional
@@ -232,7 +238,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | IdempotencyKeyFailureResponse | TransactionalFailure2Response | TransactionalFailure3Response | TransactionalFailure4Response | TransactionalFailure5Response | TransactionalSendFailureResponse | TransactionalFailure3Response | TransactionalSuccessResponse
@@ -263,8 +269,11 @@ async def asyncio_detailed(
 ]:
     """Send a transactional email
 
-     Send a transactional email to a contact.<br>Please [email us](mailto:help@loops.so) to enable
+     Send a transactional email to a contact. Please [email us](mailto:help@loops.so) to enable
     attachments on your account before using them with the API.
+
+    A successful response returns the queued email's `emailId`. This ID can be used to match `email.id`
+    in webhook payloads. Success means the email was queued, not delivered.
 
     To set dynamic Subject, From, Reply to, CC, BCC email header fields, add data variables to those
     fields in the editor, then include data for each variable in the API request. Read our transactional
@@ -276,7 +285,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | IdempotencyKeyFailureResponse | TransactionalFailure2Response | TransactionalFailure3Response | TransactionalFailure4Response | TransactionalFailure5Response | TransactionalSendFailureResponse | TransactionalFailure3Response | TransactionalSuccessResponse]
@@ -311,8 +320,11 @@ async def asyncio(
 ):
     """Send a transactional email
 
-     Send a transactional email to a contact.<br>Please [email us](mailto:help@loops.so) to enable
+     Send a transactional email to a contact. Please [email us](mailto:help@loops.so) to enable
     attachments on your account before using them with the API.
+
+    A successful response returns the queued email's `emailId`. This ID can be used to match `email.id`
+    in webhook payloads. Success means the email was queued, not delivered.
 
     To set dynamic Subject, From, Reply to, CC, BCC email header fields, add data variables to those
     fields in the editor, then include data for each variable in the API request. Read our transactional
@@ -324,7 +336,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | IdempotencyKeyFailureResponse | TransactionalFailure2Response | TransactionalFailure3Response | TransactionalFailure4Response | TransactionalFailure5Response | TransactionalSendFailureResponse | TransactionalFailure3Response | TransactionalSuccessResponse

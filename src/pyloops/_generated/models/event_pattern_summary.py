@@ -1,12 +1,20 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.event_pattern_summary_incoming_webhook_platform import EventPatternSummaryIncomingWebhookPlatform
+from ..models.event_pattern_summary_incoming_webhook_platform_type_1 import (
+    EventPatternSummaryIncomingWebhookPlatformType1,
+)
+from ..models.event_pattern_summary_incoming_webhook_platform_type_2_type_1 import (
+    EventPatternSummaryIncomingWebhookPlatformType2Type1,
+)
+from ..models.event_pattern_summary_incoming_webhook_platform_type_3_type_1 import (
+    EventPatternSummaryIncomingWebhookPlatformType3Type1,
+)
 
 T = TypeVar("T", bound="EventPatternSummary")
 
@@ -17,13 +25,20 @@ class EventPatternSummary:
     Attributes:
         id (str): The ID of the event pattern.
         event_name (str): The name of the event pattern. Use this when sending events with the API.
-        incoming_webhook_platform (EventPatternSummaryIncomingWebhookPlatform): The platform that sent this event
-            pattern, if the event pattern is from an incoming webhook. Will be `null` for custom events.
+        incoming_webhook_platform (EventPatternSummaryIncomingWebhookPlatformType1 |
+            EventPatternSummaryIncomingWebhookPlatformType2Type1 | EventPatternSummaryIncomingWebhookPlatformType3Type1 |
+            None): The platform that sent this event pattern, if the event pattern is from an incoming webhook. Will be
+            `null` for custom events.
     """
 
     id: str
     event_name: str
-    incoming_webhook_platform: EventPatternSummaryIncomingWebhookPlatform
+    incoming_webhook_platform: (
+        EventPatternSummaryIncomingWebhookPlatformType1
+        | EventPatternSummaryIncomingWebhookPlatformType2Type1
+        | EventPatternSummaryIncomingWebhookPlatformType3Type1
+        | None
+    )
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -31,7 +46,15 @@ class EventPatternSummary:
 
         event_name = self.event_name
 
-        incoming_webhook_platform = self.incoming_webhook_platform.value
+        incoming_webhook_platform: None | str
+        if isinstance(self.incoming_webhook_platform, EventPatternSummaryIncomingWebhookPlatformType1):
+            incoming_webhook_platform = self.incoming_webhook_platform.value
+        elif isinstance(self.incoming_webhook_platform, EventPatternSummaryIncomingWebhookPlatformType2Type1):
+            incoming_webhook_platform = self.incoming_webhook_platform.value
+        elif isinstance(self.incoming_webhook_platform, EventPatternSummaryIncomingWebhookPlatformType3Type1):
+            incoming_webhook_platform = self.incoming_webhook_platform.value
+        else:
+            incoming_webhook_platform = self.incoming_webhook_platform
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -52,7 +75,49 @@ class EventPatternSummary:
 
         event_name = d.pop("eventName")
 
-        incoming_webhook_platform = EventPatternSummaryIncomingWebhookPlatform(d.pop("incomingWebhookPlatform"))
+        def _parse_incoming_webhook_platform(
+            data: object,
+        ) -> (
+            EventPatternSummaryIncomingWebhookPlatformType1
+            | EventPatternSummaryIncomingWebhookPlatformType2Type1
+            | EventPatternSummaryIncomingWebhookPlatformType3Type1
+            | None
+        ):
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                incoming_webhook_platform_type_1 = EventPatternSummaryIncomingWebhookPlatformType1(data)
+
+                return incoming_webhook_platform_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                incoming_webhook_platform_type_2_type_1 = EventPatternSummaryIncomingWebhookPlatformType2Type1(data)
+
+                return incoming_webhook_platform_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                incoming_webhook_platform_type_3_type_1 = EventPatternSummaryIncomingWebhookPlatformType3Type1(data)
+
+                return incoming_webhook_platform_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                EventPatternSummaryIncomingWebhookPlatformType1
+                | EventPatternSummaryIncomingWebhookPlatformType2Type1
+                | EventPatternSummaryIncomingWebhookPlatformType3Type1
+                | None,
+                data,
+            )
+
+        incoming_webhook_platform = _parse_incoming_webhook_platform(d.pop("incomingWebhookPlatform"))
 
         event_pattern_summary = cls(
             id=id,
