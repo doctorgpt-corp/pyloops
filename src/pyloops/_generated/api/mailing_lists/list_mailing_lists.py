@@ -1,36 +1,54 @@
 from http import HTTPStatus
 from typing import Any, cast
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.mailing_list import MailingList
-from ...types import Response
+from ...models.list_mailing_lists_response import ListMailingListsResponse
+from ...models.mailing_list_failure_response import MailingListFailureResponse
+from ...types import UNSET, Response, Unset
 
 
-def _get_kwargs() -> dict[str, Any]:
+def _get_kwargs(
+    *,
+    per_page: str | Unset = UNSET,
+    cursor: str | Unset = UNSET,
+) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
+
+    params["perPage"] = per_page
+
+    params["cursor"] = cursor
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": "/v1/lists",
+        "url": "/v1/mailing-lists",
+        "params": params,
     }
 
     return _kwargs
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Any | list[MailingList] | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | ListMailingListsResponse | MailingListFailureResponse | None:
     if response.status_code == 200:
-        response_200 = []
-        _response_200 = response.json()
-        for response_200_item_data in _response_200:
-            response_200_item = MailingList.from_dict(response_200_item_data)
-
-            response_200.append(response_200_item)
+        response_200 = ListMailingListsResponse.from_dict(response.json())
 
         return response_200
+
+    if response.status_code == 400:
+        response_400 = MailingListFailureResponse.from_dict(response.json())
+
+        return response_400
+
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
 
     if response.status_code == 405:
         response_405 = cast(Any, None)
@@ -43,8 +61,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Any | list[MailingList]]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[Any | ListMailingListsResponse | MailingListFailureResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -56,20 +74,29 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-) -> Response[Any | list[MailingList]]:
+    per_page: str | Unset = UNSET,
+    cursor: str | Unset = UNSET,
+) -> Response[Any | ListMailingListsResponse | MailingListFailureResponse]:
     """List mailing lists
 
-     Retrieve a list of your account's mailing lists.
+     Retrieve a paginated list of mailing lists, most recently created first.
+
+    Args:
+        per_page (str | Unset):
+        cursor (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | list[MailingList]]
+        Response[Any | ListMailingListsResponse | MailingListFailureResponse]
     """
 
-    kwargs = _get_kwargs()
+    kwargs = _get_kwargs(
+        per_page=per_page,
+        cursor=cursor,
+    )
 
     response = client.get_httpx_client().request(
         **kwargs,
@@ -81,41 +108,58 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-) -> Any | list[MailingList] | None:
+    per_page: str | Unset = UNSET,
+    cursor: str | Unset = UNSET,
+) -> Any | ListMailingListsResponse | MailingListFailureResponse | None:
     """List mailing lists
 
-     Retrieve a list of your account's mailing lists.
+     Retrieve a paginated list of mailing lists, most recently created first.
+
+    Args:
+        per_page (str | Unset):
+        cursor (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | list[MailingList]
+        Any | ListMailingListsResponse | MailingListFailureResponse
     """
 
     return sync_detailed(
         client=client,
+        per_page=per_page,
+        cursor=cursor,
     ).parsed
 
 
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-) -> Response[Any | list[MailingList]]:
+    per_page: str | Unset = UNSET,
+    cursor: str | Unset = UNSET,
+) -> Response[Any | ListMailingListsResponse | MailingListFailureResponse]:
     """List mailing lists
 
-     Retrieve a list of your account's mailing lists.
+     Retrieve a paginated list of mailing lists, most recently created first.
+
+    Args:
+        per_page (str | Unset):
+        cursor (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | list[MailingList]]
+        Response[Any | ListMailingListsResponse | MailingListFailureResponse]
     """
 
-    kwargs = _get_kwargs()
+    kwargs = _get_kwargs(
+        per_page=per_page,
+        cursor=cursor,
+    )
 
     response = await client.get_async_httpx_client().request(**kwargs)
 
@@ -125,21 +169,29 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-) -> Any | list[MailingList] | None:
+    per_page: str | Unset = UNSET,
+    cursor: str | Unset = UNSET,
+) -> Any | ListMailingListsResponse | MailingListFailureResponse | None:
     """List mailing lists
 
-     Retrieve a list of your account's mailing lists.
+     Retrieve a paginated list of mailing lists, most recently created first.
+
+    Args:
+        per_page (str | Unset):
+        cursor (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | list[MailingList]
+        Any | ListMailingListsResponse | MailingListFailureResponse
     """
 
     return (
         await asyncio_detailed(
             client=client,
+            per_page=per_page,
+            cursor=cursor,
         )
     ).parsed

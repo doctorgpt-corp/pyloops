@@ -1,12 +1,12 @@
 from enum import StrEnum
 
 
-class EventPatternSummaryIncomingWebhookPlatform(StrEnum):
+class EventPatternIncomingWebhookPlatformType2Type1(StrEnum):
     CLERK = "clerk"
-    NULL = "null"
     POLAR = "polar"
     STRIPE = "stripe"
     SUPABASE = "supabase"
+    WORKOS = "workos"
 
     def __str__(self) -> str:
         return str(self.value)
