@@ -33,6 +33,13 @@ from .branch_workflow_mutation_node_type_name import BranchWorkflowMutationNodeT
 from .branch_workflow_mutation_node_with_revision import BranchWorkflowMutationNodeWithRevision
 from .branch_workflow_node import BranchWorkflowNode
 from .branch_workflow_node_type_name import BranchWorkflowNodeTypeName
+from .campaign_delete_failure_response import CampaignDeleteFailureResponse
+from .campaign_delete_failure_response_details import CampaignDeleteFailureResponseDetails
+from .campaign_delete_failure_response_details_audience_segments_item import (
+    CampaignDeleteFailureResponseDetailsAudienceSegmentsItem,
+)
+from .campaign_delete_failure_response_details_campaigns_item import CampaignDeleteFailureResponseDetailsCampaignsItem
+from .campaign_delete_failure_response_details_workflows_item import CampaignDeleteFailureResponseDetailsWorkflowsItem
 from .campaign_failure_response import CampaignFailureResponse
 from .campaign_list_item import CampaignListItem
 from .campaign_list_item_status import CampaignListItemStatus
@@ -85,7 +92,10 @@ from .create_campaign_request import CreateCampaignRequest
 from .create_campaign_response import CreateCampaignResponse
 from .create_campaign_response_status import CreateCampaignResponseStatus
 from .create_component_body import CreateComponentBody
+from .create_event_pattern_request import CreateEventPatternRequest
+from .create_footer_body import CreateFooterBody
 from .create_group_request import CreateGroupRequest
+from .create_mailing_list_request import CreateMailingListRequest
 from .create_theme_body import CreateThemeBody
 from .create_transactional_request import CreateTransactionalRequest
 from .create_upload_request import CreateUploadRequest
@@ -107,6 +117,11 @@ from .email_message_preview_request_contact_properties import EmailMessagePrevie
 from .email_message_preview_request_data_variables import EmailMessagePreviewRequestDataVariables
 from .email_message_preview_request_event_properties import EmailMessagePreviewRequestEventProperties
 from .email_message_preview_response import EmailMessagePreviewResponse
+from .email_message_render_request import EmailMessageRenderRequest
+from .email_message_render_request_contact_properties import EmailMessageRenderRequestContactProperties
+from .email_message_render_request_data_variables import EmailMessageRenderRequestDataVariables
+from .email_message_render_request_event_properties import EmailMessageRenderRequestEventProperties
+from .email_message_render_response import EmailMessageRenderResponse
 from .email_message_response import EmailMessageResponse
 from .email_message_response_contact_properties_fallbacks import EmailMessageResponseContactPropertiesFallbacks
 from .email_message_response_data_variables_fallbacks import EmailMessageResponseDataVariablesFallbacks
@@ -118,9 +133,19 @@ from .email_metrics_response import EmailMetricsResponse
 from .event_failure_response import EventFailureResponse
 from .event_pattern import EventPattern
 from .event_pattern_failure_response import EventPatternFailureResponse
-from .event_pattern_incoming_webhook_platform import EventPatternIncomingWebhookPlatform
+from .event_pattern_incoming_webhook_platform_type_1 import EventPatternIncomingWebhookPlatformType1
+from .event_pattern_incoming_webhook_platform_type_2_type_1 import EventPatternIncomingWebhookPlatformType2Type1
+from .event_pattern_incoming_webhook_platform_type_3_type_1 import EventPatternIncomingWebhookPlatformType3Type1
 from .event_pattern_summary import EventPatternSummary
-from .event_pattern_summary_incoming_webhook_platform import EventPatternSummaryIncomingWebhookPlatform
+from .event_pattern_summary_incoming_webhook_platform_type_1 import EventPatternSummaryIncomingWebhookPlatformType1
+from .event_pattern_summary_incoming_webhook_platform_type_2_type_1 import (
+    EventPatternSummaryIncomingWebhookPlatformType2Type1,
+)
+from .event_pattern_summary_incoming_webhook_platform_type_3_type_1 import (
+    EventPatternSummaryIncomingWebhookPlatformType3Type1,
+)
+from .event_property_request import EventPropertyRequest
+from .event_property_request_type import EventPropertyRequestType
 from .event_success_response import EventSuccessResponse
 from .event_trigger_workflow_mutation_node import EventTriggerWorkflowMutationNode
 from .event_trigger_workflow_mutation_node_type_name import EventTriggerWorkflowMutationNodeTypeName
@@ -137,6 +162,15 @@ from .experiment_branch_workflow_mutation_node_type_name import ExperimentBranch
 from .experiment_branch_workflow_mutation_node_with_revision import ExperimentBranchWorkflowMutationNodeWithRevision
 from .experiment_branch_workflow_node import ExperimentBranchWorkflowNode
 from .experiment_branch_workflow_node_type_name import ExperimentBranchWorkflowNodeTypeName
+from .expired_api_key_response import ExpiredApiKeyResponse
+from .feedback_failure_response import FeedbackFailureResponse
+from .footer import Footer
+from .footer_delete_failure_response import FooterDeleteFailureResponse
+from .footer_failure_response import FooterFailureResponse
+from .footer_placement import FooterPlacement
+from .footer_variant import FooterVariant
+from .footer_with_variants import FooterWithVariants
+from .footer_with_variants_placement import FooterWithVariantsPlacement
 from .group_failure_response import GroupFailureResponse
 from .group_response import GroupResponse
 from .guardian_rule import GuardianRule
@@ -148,11 +182,15 @@ from .list_campaigns_response import ListCampaignsResponse
 from .list_components_response import ListComponentsResponse
 from .list_event_patterns_response import ListEventPatternsResponse
 from .list_event_patterns_response_pagination import ListEventPatternsResponsePagination
+from .list_footers_response import ListFootersResponse
 from .list_groups_response import ListGroupsResponse
+from .list_mailing_lists_response import ListMailingListsResponse
 from .list_themes_response import ListThemesResponse
 from .list_transactionals_resource_response import ListTransactionalsResourceResponse
 from .list_workflows_response import ListWorkflowsResponse
 from .mailing_list import MailingList
+from .mailing_list_failure_response import MailingListFailureResponse
+from .mailing_list_response import MailingListResponse
 from .mailing_list_subscriptions import MailingListSubscriptions
 from .opt_in_condition import OptInCondition
 from .opt_in_condition_status_type_1 import OptInConditionStatusType1
@@ -164,12 +202,18 @@ from .property_condition import PropertyCondition
 from .property_condition_operator import PropertyConditionOperator
 from .property_condition_type import PropertyConditionType
 from .property_condition_value_type_2 import PropertyConditionValueType2
+from .publish_footer_variant_body import PublishFooterVariantBody
 from .reroute_node_connection_request import RerouteNodeConnectionRequest
 from .send_email_action_workflow_mutation_node import SendEmailActionWorkflowMutationNode
 from .send_email_action_workflow_mutation_node_type_name import SendEmailActionWorkflowMutationNodeTypeName
 from .send_email_action_workflow_mutation_node_with_revision import SendEmailActionWorkflowMutationNodeWithRevision
 from .send_email_action_workflow_node import SendEmailActionWorkflowNode
 from .send_email_action_workflow_node_type_name import SendEmailActionWorkflowNodeTypeName
+from .send_feedback_body import SendFeedbackBody
+from .send_feedback_response import SendFeedbackResponse
+from .set_default_footer_body import SetDefaultFooterBody
+from .set_default_footer_body_existing_emails import SetDefaultFooterBodyExistingEmails
+from .set_default_footer_response import SetDefaultFooterResponse
 from .signup_trigger_workflow_mutation_node import SignupTriggerWorkflowMutationNode
 from .signup_trigger_workflow_mutation_node_type_name import SignupTriggerWorkflowMutationNodeTypeName
 from .signup_trigger_workflow_mutation_node_with_revision import SignupTriggerWorkflowMutationNodeWithRevision
@@ -205,7 +249,7 @@ from .simplified_workflow import SimplifiedWorkflow
 from .simplified_workflow_nodes import SimplifiedWorkflowNodes
 from .simplified_workflow_status import SimplifiedWorkflowStatus
 from .test_api_key_response_200 import TestApiKeyResponse200
-from .test_api_key_response_401 import TestApiKeyResponse401
+from .test_api_key_response_401_type_0 import TestApiKeyResponse401Type0
 from .theme import Theme
 from .theme_failure_response import ThemeFailureResponse
 from .theme_response import ThemeResponse
@@ -241,7 +285,11 @@ from .update_email_message_request_contact_properties_fallbacks import (
 from .update_email_message_request_data_variables_fallbacks import UpdateEmailMessageRequestDataVariablesFallbacks
 from .update_email_message_request_email_format import UpdateEmailMessageRequestEmailFormat
 from .update_email_message_request_event_properties_fallbacks import UpdateEmailMessageRequestEventPropertiesFallbacks
+from .update_footer_body import UpdateFooterBody
+from .update_footer_body_placement import UpdateFooterBodyPlacement
+from .update_footer_variant_body import UpdateFooterVariantBody
 from .update_group_request import UpdateGroupRequest
+from .update_mailing_list_request import UpdateMailingListRequest
 from .update_theme_body import UpdateThemeBody
 from .update_theme_response import UpdateThemeResponse
 from .update_transactional_request import UpdateTransactionalRequest
@@ -332,6 +380,11 @@ __all__ = (
     "BranchWorkflowMutationNodeWithRevision",
     "BranchWorkflowNode",
     "BranchWorkflowNodeTypeName",
+    "CampaignDeleteFailureResponse",
+    "CampaignDeleteFailureResponseDetails",
+    "CampaignDeleteFailureResponseDetailsAudienceSegmentsItem",
+    "CampaignDeleteFailureResponseDetailsCampaignsItem",
+    "CampaignDeleteFailureResponseDetailsWorkflowsItem",
     "CampaignFailureResponse",
     "CampaignListItem",
     "CampaignListItemStatus",
@@ -380,7 +433,10 @@ __all__ = (
     "CreateCampaignResponse",
     "CreateCampaignResponseStatus",
     "CreateComponentBody",
+    "CreateEventPatternRequest",
+    "CreateFooterBody",
     "CreateGroupRequest",
+    "CreateMailingListRequest",
     "CreateThemeBody",
     "CreateTransactionalRequest",
     "CreateUploadRequest",
@@ -402,6 +458,11 @@ __all__ = (
     "EmailMessagePreviewRequestDataVariables",
     "EmailMessagePreviewRequestEventProperties",
     "EmailMessagePreviewResponse",
+    "EmailMessageRenderRequest",
+    "EmailMessageRenderRequestContactProperties",
+    "EmailMessageRenderRequestDataVariables",
+    "EmailMessageRenderRequestEventProperties",
+    "EmailMessageRenderResponse",
     "EmailMessageResponse",
     "EmailMessageResponseContactPropertiesFallbacks",
     "EmailMessageResponseDataVariablesFallbacks",
@@ -413,9 +474,15 @@ __all__ = (
     "EventFailureResponse",
     "EventPattern",
     "EventPatternFailureResponse",
-    "EventPatternIncomingWebhookPlatform",
+    "EventPatternIncomingWebhookPlatformType1",
+    "EventPatternIncomingWebhookPlatformType2Type1",
+    "EventPatternIncomingWebhookPlatformType3Type1",
     "EventPatternSummary",
-    "EventPatternSummaryIncomingWebhookPlatform",
+    "EventPatternSummaryIncomingWebhookPlatformType1",
+    "EventPatternSummaryIncomingWebhookPlatformType2Type1",
+    "EventPatternSummaryIncomingWebhookPlatformType3Type1",
+    "EventPropertyRequest",
+    "EventPropertyRequestType",
     "EventSuccessResponse",
     "EventTriggerWorkflowMutationNode",
     "EventTriggerWorkflowMutationNodeTypeName",
@@ -432,6 +499,15 @@ __all__ = (
     "ExperimentBranchWorkflowMutationNodeWithRevision",
     "ExperimentBranchWorkflowNode",
     "ExperimentBranchWorkflowNodeTypeName",
+    "ExpiredApiKeyResponse",
+    "FeedbackFailureResponse",
+    "Footer",
+    "FooterDeleteFailureResponse",
+    "FooterFailureResponse",
+    "FooterPlacement",
+    "FooterVariant",
+    "FooterWithVariants",
+    "FooterWithVariantsPlacement",
     "GroupFailureResponse",
     "GroupResponse",
     "GuardianRule",
@@ -443,11 +519,15 @@ __all__ = (
     "ListComponentsResponse",
     "ListEventPatternsResponse",
     "ListEventPatternsResponsePagination",
+    "ListFootersResponse",
     "ListGroupsResponse",
+    "ListMailingListsResponse",
     "ListThemesResponse",
     "ListTransactionalsResourceResponse",
     "ListWorkflowsResponse",
     "MailingList",
+    "MailingListFailureResponse",
+    "MailingListResponse",
     "MailingListSubscriptions",
     "OptInCondition",
     "OptInConditionStatusType1",
@@ -459,12 +539,18 @@ __all__ = (
     "PropertyConditionOperator",
     "PropertyConditionType",
     "PropertyConditionValueType2",
+    "PublishFooterVariantBody",
     "RerouteNodeConnectionRequest",
     "SendEmailActionWorkflowMutationNode",
     "SendEmailActionWorkflowMutationNodeTypeName",
     "SendEmailActionWorkflowMutationNodeWithRevision",
     "SendEmailActionWorkflowNode",
     "SendEmailActionWorkflowNodeTypeName",
+    "SendFeedbackBody",
+    "SendFeedbackResponse",
+    "SetDefaultFooterBody",
+    "SetDefaultFooterBodyExistingEmails",
+    "SetDefaultFooterResponse",
     "SignupTriggerWorkflowMutationNode",
     "SignupTriggerWorkflowMutationNodeTypeName",
     "SignupTriggerWorkflowMutationNodeWithRevision",
@@ -498,7 +584,7 @@ __all__ = (
     "SimplifiedWorkflowNodes",
     "SimplifiedWorkflowStatus",
     "TestApiKeyResponse200",
-    "TestApiKeyResponse401",
+    "TestApiKeyResponse401Type0",
     "Theme",
     "ThemeFailureResponse",
     "ThemeResponse",
@@ -532,7 +618,11 @@ __all__ = (
     "UpdateEmailMessageRequestDataVariablesFallbacks",
     "UpdateEmailMessageRequestEmailFormat",
     "UpdateEmailMessageRequestEventPropertiesFallbacks",
+    "UpdateFooterBody",
+    "UpdateFooterBodyPlacement",
+    "UpdateFooterVariantBody",
     "UpdateGroupRequest",
+    "UpdateMailingListRequest",
     "UpdateThemeBody",
     "UpdateThemeResponse",
     "UpdateTransactionalRequest",

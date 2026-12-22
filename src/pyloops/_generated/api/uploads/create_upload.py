@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any, cast
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -31,7 +31,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Any | CreateUploadResponse | UploadFailureResponse | None:
     if response.status_code == 200:
         response_200 = CreateUploadResponse.from_dict(response.json())
@@ -63,7 +63,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Any | CreateUploadResponse | UploadFailureResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -82,14 +82,17 @@ def sync_detailed(
 
      Request a pre-signed URL to upload an image asset. Upload the file with an HTTP `PUT` to the
     returned `presignedUrl` (sending the same `Content-Type` and `Content-Length`), then call
-    `/uploads/{emailAssetId}/complete` to finalize the asset.
+    `/uploads/{emailAssetId}/complete` to finalize the asset. Each file can be at most **4 MB**
+    (4,000,000 bytes). A larger file is rejected on this request with a `413` status code. Each team can
+    complete **50 uploads** in a rolling 24-hour window. This quota is shared across the API, CLI, and
+    the Loops editor. Only completed uploads count.
 
     Args:
         body (CreateUploadRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | CreateUploadResponse | UploadFailureResponse]
@@ -115,14 +118,17 @@ def sync(
 
      Request a pre-signed URL to upload an image asset. Upload the file with an HTTP `PUT` to the
     returned `presignedUrl` (sending the same `Content-Type` and `Content-Length`), then call
-    `/uploads/{emailAssetId}/complete` to finalize the asset.
+    `/uploads/{emailAssetId}/complete` to finalize the asset. Each file can be at most **4 MB**
+    (4,000,000 bytes). A larger file is rejected on this request with a `413` status code. Each team can
+    complete **50 uploads** in a rolling 24-hour window. This quota is shared across the API, CLI, and
+    the Loops editor. Only completed uploads count.
 
     Args:
         body (CreateUploadRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | CreateUploadResponse | UploadFailureResponse
@@ -143,14 +149,17 @@ async def asyncio_detailed(
 
      Request a pre-signed URL to upload an image asset. Upload the file with an HTTP `PUT` to the
     returned `presignedUrl` (sending the same `Content-Type` and `Content-Length`), then call
-    `/uploads/{emailAssetId}/complete` to finalize the asset.
+    `/uploads/{emailAssetId}/complete` to finalize the asset. Each file can be at most **4 MB**
+    (4,000,000 bytes). A larger file is rejected on this request with a `413` status code. Each team can
+    complete **50 uploads** in a rolling 24-hour window. This quota is shared across the API, CLI, and
+    the Loops editor. Only completed uploads count.
 
     Args:
         body (CreateUploadRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | CreateUploadResponse | UploadFailureResponse]
@@ -174,14 +183,17 @@ async def asyncio(
 
      Request a pre-signed URL to upload an image asset. Upload the file with an HTTP `PUT` to the
     returned `presignedUrl` (sending the same `Content-Type` and `Content-Length`), then call
-    `/uploads/{emailAssetId}/complete` to finalize the asset.
+    `/uploads/{emailAssetId}/complete` to finalize the asset. Each file can be at most **4 MB**
+    (4,000,000 bytes). A larger file is rejected on this request with a `413` status code. Each team can
+    complete **50 uploads** in a rolling 24-hour window. This quota is shared across the API, CLI, and
+    the Loops editor. Only completed uploads count.
 
     Args:
         body (CreateUploadRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | CreateUploadResponse | UploadFailureResponse
